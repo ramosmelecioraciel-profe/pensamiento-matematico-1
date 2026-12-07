@@ -433,6 +433,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 .gx-o button[disabled]{cursor:default}.gx-o button[disabled]:not(.ok){opacity:.6}
 .gx-f p{margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:.95em}.gx-bien{background:#e8f6ee;color:#1d6b3d}.gx-error{background:#fdecec;color:#9b1c1c}.gx-f p.gx-otra{background:none;padding:2px 10px;color:#666;font-size:.88em}
 .gx-fin{margin-top:12px;padding:12px 14px;border-radius:10px;background:#eef2fb}.gx-cal{font-size:1.15em;margin:0 0 4px}
+.gx-fecha{background:#fde8e8;border-left:5px solid #d33;border-radius:0 8px 8px 0;padding:9px 12px;font-size:1.02em}
 .gx-ins{background:#fff3d6;border-radius:8px;padding:8px 12px;font-size:.95em}
 .gx-final{border-style:solid;border-color:#2e9e5b}.gx-pie{margin-top:6px}
 </style>
@@ -551,6 +552,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     <h2><a href="#guia-examen">Guía interactiva para el examen global</a></h2>
     <p>El examen tiene 25 preguntas de opción múltiple: <b>conocimiento</b> (1 punto cada una), <b>comprensión</b> (2 puntos) y <b>aplicación</b> (3 puntos). Aquí repasas los 9 temas que entran: abre cada tema, lee la explicación y el ejemplo resuelto, y contesta los reactivos. Si te equivocas, te explicamos por qué y puedes intentarlo otra vez.</p>
     <p class="gx-ins">🏅 <b>Gana insignias especiales:</b> <b>Repaso completo</b> (2 pts) al terminar los 9 temas y <b>Listo para el examen</b> (3 pts) al sacar 8/10 o más a la primera en la autoevaluación. Cuentan para tu valor extra.</p>
+    <p class="gx-fecha">📅 <b>El examen global es el miércoles 9 de diciembre de 2026.</b> <span id="gx-falta"></span></p>
     <div class="gx-prog" id="gx-prog" aria-live="polite"></div>
     <p class="gx-tip">Consejo: resuelve en tu cuaderno y luego busca tu resultado entre las opciones. Si no aparece, revisa los signos y el orden de las operaciones.</p>
 
@@ -995,7 +997,9 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     fetch(SEG+'?accion=blog&asig='+ASIG,{cache:'no-store'}).then(r=>r.json()),
     new Promise((_,no)=>setTimeout(()=>no('tiempo'),6000))]).catch(()=>null));
   window.cargarAvance=()=>blogPub().then(d=>d&&d.ok&&d.avance?d.avance:fetch('avance.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})));
-  window.cargarEvals=()=>blogPub().then(d=>d&&d.ok&&Array.isArray(d.evals)?d.evals:fetch('evaluaciones.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]));
+  // fechas del profesor (desde la app) + fechas fijas del blog (evaluaciones.json), sin repetir
+  window.cargarEvals=()=>Promise.all([blogPub().then(d=>d&&d.ok&&Array.isArray(d.evals)?d.evals:[]).catch(()=>[]),fetch('evaluaciones.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])])
+    .then(([a,b])=>{const k=e=>(e.fecha||'')+'|'+String(e.titulo||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();const vis=new Set(a.map(k));return a.length?a.concat(b.filter(e=>e.siempre&&!vis.has(k(e)))):b;});
   const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', KEY='alumno_pm252';
   const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const yo=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
@@ -1994,6 +1998,8 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
   });
   art.querySelector('#gx-reset').onclick=()=>{if(!confirm('¿Borrar todas tus respuestas de la guía?'))return;st={};guarda();Object.keys(Q).forEach(pinta);};
   Object.keys(Q).forEach(pinta);
+  (function(){const el=document.getElementById('gx-falta');if(!el)return;const h=new Date();h.setHours(0,0,0,0);const d=Math.round((new Date(2026,11,9)-h)/864e5);
+    el.textContent=d>1?'Faltan '+d+' días.':d===1?'¡Es mañana!':d===0?'¡Es hoy! Mucho éxito.':'';})();
 })();
 </script>
 </body>
