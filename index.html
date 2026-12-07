@@ -416,6 +416,24 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 .iextra b{font-family:var(--f-display);font-size:26px}
 .iscale td,.iscale th{text-align:center}
 .ev-d b.rng{font-size:19px;white-space:nowrap;padding:5px 0}
+
+.gx-prog{margin:10px 0}.gx-bar{height:12px;border-radius:6px;background:#e9ecf5;overflow:hidden}.gx-bar span{display:block;height:100%;background:#2e9e5b;transition:width .3s}
+.gx-prog p{margin:6px 0 0;font-size:.95em}.gx-tip{font-size:.92em;color:#555;background:#fff8e1;border-radius:8px;padding:8px 12px}
+.gx-t summary{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}.gx-s{font-size:.85em;color:#2e9e5b;font-weight:700}
+.gx-tab{border-collapse:collapse;width:100%;font-size:.92em;margin:10px 0}.gx-tab th,.gx-tab td{border:1px solid #dfe3ee;padding:6px 8px;text-align:left;vertical-align:top}.gx-tab th{background:#eef2fb}
+.gx-ej{background:#f4f6fb;border-left:4px solid var(--blue,#1e2a6e);padding:8px 12px;border-radius:0 8px 8px 0}
+.gx-h{font-weight:800;margin:14px 0 4px;color:var(--blue,#1e2a6e)}
+.gx-r{border-top:1px solid #e6e8f0;padding:10px 0}.gx-p{margin:0 0 8px}
+.gx-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.gx-o button{font:inherit;text-align:left;display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border:1.5px solid #cfd5e3;border-radius:9px;background:#fff;cursor:pointer;color:inherit}
+.gx-o button span{font-weight:800;color:#667}
+.gx-o button:hover:not([disabled]){border-color:var(--blue,#1e2a6e);background:#f5f7fd}
+.gx-o button.ok{border-color:#2e9e5b;background:#e8f6ee}.gx-o button.ok span{color:#2e9e5b}
+.gx-o button.mal{border-color:#d33;background:#fdecec;text-decoration:line-through;text-decoration-color:#d33}
+.gx-o button[disabled]{cursor:default}.gx-o button[disabled]:not(.ok){opacity:.6}
+.gx-f p{margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:.95em}.gx-bien{background:#e8f6ee;color:#1d6b3d}.gx-error{background:#fdecec;color:#9b1c1c}.gx-f p.gx-otra{background:none;padding:2px 10px;color:#666;font-size:.88em}
+.gx-fin{margin-top:12px;padding:12px 14px;border-radius:10px;background:#eef2fb}.gx-cal{font-size:1.15em;margin:0 0 4px}
+.gx-final{border-style:solid;border-color:#2e9e5b}.gx-pie{margin-top:6px}
 </style>
 </head>
 <body>
@@ -525,6 +543,91 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     <p>Un simulador por propósito formativo: cambia los valores y mira qué pasa. Sirven para entender el tema antes de practicar.</p>
     <div class="qchips" id="sim-temas" role="group" aria-label="Elegir simulador"></div>
     <div id="sim-area" class="sim"></div>
+  </article>
+
+  <article id="guia-examen" data-k="practica" class="pinned">
+    <div class="meta"><time datetime="2026-12-07">7 de diciembre de 2026</time><span class="tag pfc">Examen global</span><span class="tag">guía interactiva</span><span class="tag">PF1–PF7</span></div>
+    <h2><a href="#guia-examen">Guía interactiva para el examen global</a></h2>
+    <p>El examen tiene 25 preguntas de opción múltiple: <b>conocimiento</b> (1 punto cada una), <b>comprensión</b> (2 puntos) y <b>aplicación</b> (3 puntos). Aquí repasas los 9 temas que entran: abre cada tema, lee la explicación y el ejemplo resuelto, y contesta los reactivos. Si te equivocas, te explicamos por qué y puedes intentarlo otra vez.</p>
+    <div class="gx-prog" id="gx-prog" aria-live="polite"></div>
+    <p class="gx-tip">Consejo: resuelve en tu cuaderno y luego busca tu resultado entre las opciones. Si no aparece, revisa los signos y el orden de las operaciones.</p>
+
+    <details class="reto gx-t" data-t="t1"><summary>Tema 1 · Conjuntos de números y números primos <span class="gx-s"></span></summary>
+      <table class="gx-tab"><tr><th>Conjunto</th><th>Qué incluye</th><th>Ejemplos</th></tr>
+        <tr><td>Naturales (ℕ)</td><td>Los que usamos para contar</td><td>1, 2, 3, 15</td></tr>
+        <tr><td>Enteros (ℤ)</td><td>Naturales, el cero y los negativos, sin decimales</td><td>−7, 0, 4, 20</td></tr>
+        <tr><td>Racionales (ℚ)</td><td>Los que se escriben como fracción a/b</td><td>1/2, −3/4, 0.25, 5</td></tr>
+        <tr><td>Irracionales</td><td>Decimal infinito que no se repite; no son fracción</td><td>√2, √5, π</td></tr></table>
+      <p><b>Número primo:</b> tiene exactamente dos divisores positivos, el 1 y él mismo (2, 3, 5, 7, 11, 13, 17, 19, 23, 29…). El 1 no es primo. Si tiene más de dos divisores es <b>compuesto</b>: 12 tiene 1, 2, 3, 4, 6 y 12.</p>
+      <p class="gx-ej"><b>Ejemplo resuelto.</b> ¿{−3, 0, 1/2} tiene solo enteros? No: 1/2 es fracción (racional, no entero). En cambio {−6, 0, 11} sí.</p>
+      <div class="gx-q" data-t="t1"></div>
+    </details>
+
+    <details class="reto gx-t" data-t="t2"><summary>Tema 2 · Propiedades de las operaciones <span class="gx-s"></span></summary>
+      <table class="gx-tab"><tr><th>Propiedad</th><th>Qué dice</th><th>Ejemplo</th></tr>
+        <tr><td>Conmutativa</td><td>Cambia el <b>orden</b> y el resultado es igual</td><td>3 + 8 = 8 + 3</td></tr>
+        <tr><td>Asociativa</td><td>Cambian los <b>paréntesis</b>, el orden sigue igual</td><td>(2 + 5) + 1 = 2 + (5 + 1)</td></tr>
+        <tr><td>Distributiva</td><td>Un número <b>multiplica a cada término</b> del paréntesis</td><td>3(5 + 2) = 3×5 + 3×2</td></tr>
+        <tr><td>Neutro</td><td>Sumar 0 o multiplicar por 1 no cambia nada</td><td>7 + 0 = 7; 7 × 1 = 7</td></tr>
+        <tr><td>Inverso</td><td>Sumar el opuesto da 0; por el recíproco da 1</td><td>6 + (−6) = 0; 5 × 1/5 = 1</td></tr></table>
+      <p class="gx-ej"><b>Ejemplo resuelto.</b> 5(9 − 3) = 5×9 − 5×3 = 45 − 15 = 30. Comprueba: 5 × 6 = 30.</p>
+      <div class="gx-q" data-t="t2"></div>
+    </details>
+
+    <details class="reto gx-t" data-t="t3"><summary>Tema 3 · Factorización prima, MCD y MCM <span class="gx-s"></span></summary>
+      <p><b>Factorizar</b> es escribir un número como multiplicación de primos: divide entre el primo más pequeño posible hasta llegar a 1. Ejemplo: 180 → ÷2 → 90 → ÷2 → 45 → ÷3 → 15 → ÷3 → 5 → ÷5 → 1, así que <span class="math">180 = 2² × 3² × 5</span>. Ojo: 2 × 9 × 5 no es factorización prima porque 9 no es primo.</p>
+      <p><b>MCD</b> (máximo común divisor): primos <b>comunes</b> con su <b>menor</b> exponente. Sirve para <b>repartir</b> en partes iguales lo más grandes posible, sin sobrantes.<br><b>MCM</b> (mínimo común múltiplo): <b>todos</b> los primos con su <b>mayor</b> exponente. Sirve para saber cuándo <b>coinciden</b> dos cosas y como común denominador.</p>
+      <p class="gx-ej"><b>Ejemplo resuelto.</b> 24 = 2³ × 3 y 36 = 2² × 3². MCD = 2² × 3 = 12; MCM = 2³ × 3² = 72. Con 48 lápices y 60 gomas se arman MCD(48, 60) = 12 paquetes iguales, cada uno con 4 lápices y 5 gomas.</p>
+      <div class="gx-q" data-t="t3"></div>
+    </details>
+
+    <details class="reto gx-t" data-t="t4"><summary>Tema 4 · Jerarquía de operaciones y números con signo <span class="gx-s"></span></summary>
+      <ol><li>Signos de agrupación, del más interno al externo: ( ), luego [ ], luego { }.</li><li>Potencias y raíces.</li><li>Multiplicaciones y divisiones, de izquierda a derecha.</li><li>Sumas y restas, de izquierda a derecha.</li></ol>
+      <p><b>Signos:</b> signos iguales se suman y conservan el signo (−4 + (−6) = −10); signos distintos se restan y queda el signo del mayor (−9 + 5 = −4); restar es sumar el opuesto (3 − 8 = −5); al multiplicar o dividir, iguales dan + y distintos dan − ((−6)(−2) = 12).</p>
+      <p class="gx-ej"><b>Ejemplo resuelto.</b> {(−3)² − [2³ − (6 − 1)]} ÷ 2 → paréntesis 5 → corchetes 8 − 5 = 3 → llaves 9 − 3 = 6 → 6 ÷ 2 = <b>3</b>.<br>Una cuenta con $300, se retiran $450, se depositan $120 y se retiran $50: 300 − 450 + 120 − 50 = <b>−$80</b> (queda debiendo $80).</p>
+      <div class="gx-q" data-t="t4"></div>
+    </details>
+
+    <details class="reto gx-t" data-t="t5"><summary>Tema 5 · Potencias <span class="gx-s"></span></summary>
+      <p>Una potencia es una multiplicación repetida: <span class="math">3⁴ = 3 × 3 × 3 × 3 = 81</span>. Con <b>base negativa</b>, exponente <b>par</b> da positivo ((−3)² = 9) y exponente <b>impar</b> da negativo ((−3)³ = −27).</p>
+      <p>Cuidado con los paréntesis: (−3)² = 9, pero −3² = −9, porque sin paréntesis el exponente afecta solo al 3. Para comparar potencias, calcula cada una: cualquier positivo es mayor que cualquier negativo, y entre negativos es mayor el más cercano a cero.</p>
+      <p class="gx-ej"><b>Ejemplo resuelto.</b> (−4)², (−2)³, (−5)³ y (−3)² valen 16, −8, −125 y 9: la mayor es (−4)² = 16.</p>
+      <div class="gx-q" data-t="t5"></div>
+    </details>
+
+    <details class="reto gx-t" data-t="t6"><summary>Tema 6 · Fracciones <span class="gx-s"></span></summary>
+      <p><b>Equivalentes:</b> multiplica o divide arriba y abajo por el mismo número: 3/5 = 6/10 = 12/20. Comprueba en cruz: 3 × 20 = 5 × 12.</p>
+      <p><b>Sumar o restar con distinto denominador:</b> busca un común denominador (el MCM), convierte cada fracción, suma o resta los numeradores y simplifica. Ejemplo: 5/6 − 1/4 = 10/12 − 3/12 = 7/12.</p>
+      <p><b>Fracción de una cantidad:</b> la palabra “de” significa multiplicar. 1/2 de 2/5 = 1/2 × 2/5 = 2/10 = 1/5; 3/4 de 200 = 3 × 200 ÷ 4 = 150.</p>
+      <div class="gx-q" data-t="t6"></div>
+    </details>
+
+    <details class="reto gx-t" data-t="t7"><summary>Tema 7 · Porcentajes y proporcionalidad <span class="gx-s"></span></summary>
+      <p>Un porcentaje es una fracción sobre 100: 40% = 40/100. Equivalencias útiles: 10% = 1/10 · 20% = 1/5 · 25% = 1/4 · 50% = 1/2 · 60% = 3/5 · 75% = 3/4.</p>
+      <p><b>¿Qué porcentaje es?</b> parte ÷ total × 100. Ejemplo: 9 de 36 alumnos → 9 ÷ 36 = 0.25 → 25%.<br><b>Regla de tres directa:</b> si una cantidad crece, la otra crece en la misma proporción. Con 4 L de pintura se pintan 10 m²; para 25 m²: 25 × 4 ÷ 10 = 10 L.</p>
+      <div class="gx-q" data-t="t7"></div>
+    </details>
+
+    <details class="reto gx-t" data-t="t8"><summary>Tema 8 · Medición y unidades <span class="gx-s"></span></summary>
+      <p>Unidades básicas del Sistema Internacional: longitud → <b>metro</b> (m) · masa → <b>kilogramo</b> (kg) · tiempo → <b>segundo</b> (s) · temperatura → kelvin (K) · corriente → ampere (A) · cantidad de sustancia → mol · intensidad luminosa → candela (cd). El gramo y el minuto se usan mucho, pero no son las unidades básicas.</p>
+      <p><b>Tiempo:</b> 1 h = 60 min; 1 min = 60 s. Ejemplo: 1 hora con 50 minutos = 1 × 60 + 50 = 110 minutos.</p>
+      <div class="gx-q" data-t="t8"></div>
+    </details>
+
+    <details class="reto gx-t" data-t="t9"><summary>Tema 9 · Problema de aplicación: fracciones de una deuda <span class="gx-s"></span></summary>
+      <p>En los problemas largos cada pregunta usa el resultado anterior: anota cada resultado antes de seguir y fíjate de qué total es cada fracción.</p>
+      <p class="gx-ej"><b>Problema resuelto.</b> Carlos debe $60 000. De esa deuda, 3/4 son capital y el resto intereses. Le perdonan la mitad y logra un descuento adicional de 1/4 de la deuda original.<br>
+        Capital: 3/4 de 60 000 = <b>$45 000</b> · Perdonado: 1/2 + 1/4 = <b>3/4</b> · Paga: 1 − 3/4 = 1/4 de 60 000 = <b>$15 000</b> · En 3 pagos: 15 000 ÷ 3 = <b>$5 000</b> · Cada pago es 5 000/60 000 = <b>1/12</b> de la deuda original.</p>
+      <p><b>Ahora tú:</b> Laura debe <b>$80 000</b>. De esa deuda, <b>3/5</b> son capital y el resto intereses y comisiones. El despacho le ofrece pagar solo la <b>mitad</b> de la deuda, y Laura consigue un descuento adicional de <b>1/8</b> de la deuda original.</p>
+      <div class="gx-q" data-t="t9"></div>
+    </details>
+
+    <details class="reto gx-t gx-final" data-t="ae"><summary>Autoevaluación tipo examen · 10 reactivos <span class="gx-s"></span></summary>
+      <p>Contesta como en el examen: a la primera y sin calculadora. Al terminar verás tu resultado y qué temas repasar.</p>
+      <div class="gx-q" data-t="ae"></div>
+      <div class="gx-res" id="gx-res" aria-live="polite"></div>
+    </details>
+    <p class="gx-pie"><button type="button" class="btn ghost" id="gx-reset">Borrar mis respuestas y empezar de nuevo</button></p>
   </article>
 
   <article id="practica" data-k="practica">
@@ -1771,6 +1874,122 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
   evaluar();
 })();
 
+</script>
+<script>
+/* Guía interactiva para el examen global: reactivos con explicación de cada error */
+(function(){
+  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm252', PK='guia_examen_pm1';
+  const art=document.getElementById('guia-examen');if(!art)return;
+  const TN={t1:'Conjuntos y primos',t2:'Propiedades',t3:'Factorización, MCD y MCM',t4:'Jerarquía y signos',t5:'Potencias',t6:'Fracciones',t7:'Porcentajes y proporciones',t8:'Medición',t9:'Problema de la deuda'};
+  // p: pregunta · o: opciones · c: correcta · e: explicación de la correcta · f: por qué está mal cada opción
+  const Q={
+  t1:[
+   {p:'¿Cuál conjunto contiene únicamente números enteros?',o:['{0.5, 2, 3}','{−9, 0, 12}','{√3, 1, 4}','{2/3, −1, 5}'],c:1,e:'−9, 0 y 12 no tienen decimales ni fracción. Los negativos y el cero también son enteros.',f:['0.5 tiene decimales: es racional, no entero.','','√3 = 1.732… no es entero; es irracional.','2/3 es una fracción: es racional, no entero.']},
+   {p:'¿Cuál de estos números es primo?',o:['21','27','29','33'],c:2,e:'29 solo se divide exactamente entre 1 y 29: tiene exactamente dos divisores.',f:['21 = 3 × 7, tiene más de dos divisores (1, 3, 7, 21): es compuesto.','27 = 3 × 9, se divide entre 3: es compuesto.','','33 = 3 × 11, se divide entre 3: es compuesto.']},
+   {p:'¿A qué conjunto pertenece √7?',o:['Naturales','Enteros','Racionales','Irracionales'],c:3,e:'√7 = 2.6457… es un decimal infinito que no se repite: no se puede escribir como fracción, es irracional.',f:['√7 no es exacta (2² = 4 y 3² = 9), así que no es un número natural.','√7 ≈ 2.6457…, tiene decimales: no es entero.','Un racional se escribe como fracción. √7 tiene decimales infinitos sin repetirse, así que no lo es.','']},
+   {p:'¿Cuántos divisores positivos tiene 18?',o:['2','4','6','9'],c:2,e:'Los divisores de 18 son 1, 2, 3, 6, 9 y 18: son 6.',f:['Solo los números primos tienen 2 divisores, y 18 es compuesto.','Te faltaron algunos. Prueba dividir 18 entre 1, 2, 3, 6, 9 y 18.','','9 es uno de sus divisores, pero no la cantidad. Cuéntalos: 1, 2, 3, 6, 9, 18.']}],
+  t2:[
+   {p:'¿Qué propiedad se observa en 7 × 3 = 3 × 7?',o:['Asociativa','Conmutativa','Distributiva','Neutro'],c:1,e:'Cambió el orden de los factores y el resultado es el mismo: es la conmutativa.',f:['En la asociativa se mueven los paréntesis; aquí no hay paréntesis, solo cambió el orden.','','En la distributiva un número multiplica a una suma o resta entre paréntesis. Aquí no hay.','El neutro es sumar 0 o multiplicar por 1. Aquí cambió el orden.']},
+   {p:'¿Qué propiedad se observa en (5 × 2) × 4 = 5 × (2 × 4)?',o:['Asociativa','Conmutativa','Distributiva','Inverso'],c:0,e:'El orden 5, 2, 4 es el mismo; solo se movieron los paréntesis: es la asociativa.',f:['','Fíjate: el orden de los números (5, 2, 4) no cambió. Lo que cambió fueron los paréntesis.','No hay un número multiplicando a una suma o resta.','El inverso es sumar el opuesto (da 0) o multiplicar por el recíproco (da 1).']},
+   {p:'¿Qué expresión es igual a 6(8 + 1)?',o:['6 × 8 + 1','6 + 8 + 1','6 × 8 + 6 × 1','6 × (8 − 1)'],c:2,e:'Por la distributiva el 6 multiplica a cada término: 6 × 8 + 6 × 1 = 48 + 6 = 54, igual que 6 × 9.',f:['El 6 también debe multiplicar al 1: 6 × 8 + 1 = 49, pero 6(8 + 1) = 54.','El 6 pegado al paréntesis significa multiplicar, no sumar.','','Cambiaste el signo: dentro del paréntesis hay una suma, no una resta.']},
+   {p:'¿Qué propiedad dice que 9 + 0 = 9?',o:['Neutro','Inverso','Conmutativa','Asociativa'],c:0,e:'Sumar 0 deja el número igual: el 0 es el elemento neutro de la suma.',f:['','El inverso aditivo da 0 como resultado: 9 + (−9) = 0. Aquí se suma 0 y queda 9.','No cambió el orden de nada.','No hay paréntesis que se muevan.']}],
+  t3:[
+   {p:'¿Cuál es la factorización prima de 90?',o:['2 × 45','2 × 3² × 5','9 × 10','2² × 3 × 5'],c:1,e:'90 → ÷2 → 45 → ÷3 → 15 → ÷3 → 5 → ÷5 → 1. Entonces 90 = 2 × 3 × 3 × 5 = 2 × 3² × 5.',f:['45 no es primo (45 = 3² × 5). Hay que seguir dividiendo.','','Ni 9 ni 10 son primos. Todos los factores deben ser primos.','2² × 3 × 5 = 60, no 90.']},
+   {p:'¿Cuál es el MCD de 24 y 40?',o:['4','8','12','120'],c:1,e:'24 = 2³ × 3 y 40 = 2³ × 5. El único primo común es 2, con menor exponente 3: MCD = 2³ = 8.',f:['4 sí divide a los dos, pero no es el mayor: 8 también los divide.','','12 no divide a 40 (40 ÷ 12 no es exacto).','120 es el MCM (el menor múltiplo común), no el MCD.']},
+   {p:'¿Cuál es el MCM de 6 y 8?',o:['2','14','24','48'],c:2,e:'Múltiplos de 6: 6, 12, 18, 24… Múltiplos de 8: 8, 16, 24… El primero que coincide es 24.',f:['2 es el MCD (el mayor divisor común), no el MCM.','14 es la suma 6 + 8; el MCM no se obtiene sumando.','','48 = 6 × 8 sí es múltiplo de los dos, pero no el menor: 24 también lo es.']},
+   {p:'Hay 36 manzanas y 54 naranjas para repartir en bolsas iguales, sin sobrantes y con la mayor cantidad posible en cada bolsa. ¿Cuántas bolsas se arman?',o:['6','9','18','108'],c:2,e:'Se busca el MCD(36, 54) = 18. Se arman 18 bolsas, cada una con 2 manzanas y 3 naranjas.',f:['6 divide a los dos, pero no es el mayor divisor común.','9 divide a los dos, pero 18 también y es mayor.','','108 es el MCM. Para repartir sin sobrantes se usa el MCD.']},
+   {p:'¿Cuál es la factorización prima de 84?',o:['4 × 21','2 × 42','2 × 3 × 7','2² × 3 × 7'],c:3,e:'84 → ÷2 → 42 → ÷2 → 21 → ÷3 → 7 → ÷7 → 1. Entonces 84 = 2² × 3 × 7.',f:['Ni 4 ni 21 son primos.','42 no es primo; hay que seguir dividiendo.','2 × 3 × 7 = 42. Te faltó un 2: 84 = 2 × 2 × 3 × 7.','']}],
+  t4:[
+   {p:'En 8 + 4 × 3², ¿qué se resuelve primero?',o:['8 + 4','4 × 3','3²','Da igual el orden'],c:2,e:'Después de los paréntesis van las potencias: 3² = 9; luego 4 × 9 = 36; al final 8 + 36 = 44.',f:['Las sumas van al final.','La multiplicación va después de la potencia.','','El orden sí importa: si sumas primero, el resultado cambia.']},
+   {p:'Resuelve 20 − 3 × (4 + 2).',o:['102','2','10','−2'],c:1,e:'Paréntesis: 4 + 2 = 6. Multiplicación: 3 × 6 = 18. Resta: 20 − 18 = 2.',f:['Hiciste 20 − 3 = 17 y luego 17 × 6. La multiplicación va antes que la resta.','','No resolviste primero el paréntesis. (4 + 2) = 6 va antes que todo.','Revisa el signo: 20 − 18 = 2, positivo.']},
+   {p:'Resuelve {(−2)⁴ − [5² − (3 + 4)]} ÷ 2.',o:['−1','1','17','−17'],c:0,e:'(3 + 4) = 7 → [25 − 7] = 18 → (−2)⁴ = 16 → 16 − 18 = −2 → −2 ÷ 2 = −1.',f:['','Cuidado con el signo: 16 − 18 = −2, y −2 ÷ 2 = −1.','Revisa: (−2)⁴ = 16 y 5² − 7 = 18. Luego 16 − 18 = −2.','(−2)⁴ es positivo (exponente par): vale 16, no −16.']},
+   {p:'Una cuenta inicia con $180, se retiran $260, se depositan $95 y se retiran $40. ¿Cuál es el saldo final?',o:['$25','−$25','−$575','$95'],c:1,e:'180 − 260 = −80; −80 + 95 = 15; 15 − 40 = −25. El saldo es −$25.',f:['El saldo queda negativo: 15 − 40 = −25.','','Sumaste todo como retiros. Los depósitos suman y los retiros restan.','Hay que hacer todas las operaciones en orden: 180 − 260 + 95 − 40.']},
+   {p:'Resuelve (−7) + (−5) − (−9).',o:['−21','−3','3','21'],c:1,e:'(−7) + (−5) = −12. Restar −9 es sumar 9: −12 + 9 = −3.',f:['Restar −9 es sumar 9, no restar 9.','','Revisa el signo: −12 + 9 = −3.','Revisa los signos: −7 y −5 suman −12.']}],
+  t5:[
+   {p:'(−3)⁴ es igual a:',o:['−12','−81','81','12'],c:2,e:'(−3)(−3)(−3)(−3) = 81. Con exponente par, el resultado es positivo.',f:['La potencia no es 4 × (−3). Es multiplicar −3 por sí mismo 4 veces.','El exponente 4 es par, así que el resultado es positivo.','','La potencia no es 4 × 3. Es 3 × 3 × 3 × 3.']},
+   {p:'(−2)³ es igual a:',o:['−6','8','−8','6'],c:2,e:'(−2)(−2)(−2) = −8. Con exponente impar, el resultado es negativo.',f:['No es 3 × (−2). Es multiplicar −2 por sí mismo 3 veces.','El exponente 3 es impar, así que el resultado es negativo.','','No es 3 × 2, y además el exponente impar deja el signo negativo.']},
+   {p:'¿Cuál de las siguientes potencias tiene mayor valor?',o:['(−5)²','(−4)³','(−2)⁶','(−3)³'],c:2,e:'Valen 25, −64, 64 y −27. La mayor es (−2)⁶ = 64.',f:['(−5)² = 25, pero (−2)⁶ = 64 es mayor.','(−4)³ = −64: exponente impar, es negativo.','','(−3)³ = −27: exponente impar, es negativo.']},
+   {p:'¿Cuánto vale −2⁴?',o:['16','−16','−8','8'],c:1,e:'Sin paréntesis el exponente afecta solo al 2: −(2⁴) = −16. En cambio (−2)⁴ = 16.',f:['16 sería (−2)⁴, con paréntesis. Sin paréntesis el signo queda afuera.','','No es 4 × (−2). Es 2 × 2 × 2 × 2 = 16, con el signo − adelante.','La potencia no es 4 × 2. Y el signo − queda afuera.']}],
+  t6:[
+   {p:'¿Cuál fracción es equivalente a 3/5?',o:['5/3','9/15','6/15','30/5'],c:1,e:'Multiplica arriba y abajo por 3: 3/5 = 9/15.',f:['Si volteas la fracción cambia la cantidad: 5/3 es mayor que 1.','','Solo multiplicaste el numerador por 2 y el denominador por 3. Debe ser el mismo número: 6/15 = 2/5.','30/5 = 6, no 3/5.']},
+   {p:'¿Cuál es el resultado de 7/10 − 1/4?',o:['6/6','9/20','6/14','1/2'],c:1,e:'Común denominador 20: 7/10 = 14/20 y 1/4 = 5/20. 14/20 − 5/20 = 9/20.',f:['No se restan los denominadores entre sí. Busca un común denominador.','','No se restan numeradores y se suman denominadores. Convierte a vigésimos: 14/20 − 5/20.','1/2 = 10/20, pero el resultado es 9/20.']},
+   {p:'¿Cuál es el resultado de 2/3 + 1/5?',o:['3/8','13/15','3/15','11/15'],c:1,e:'Común denominador 15: 2/3 = 10/15 y 1/5 = 3/15. 10/15 + 3/15 = 13/15.',f:['No se suman los denominadores. Convierte a quinceavos.','','Te faltó convertir 2/3: 2/3 = 10/15, no 2/15.','Revisa: 2/3 = 10/15 (2 × 5), y 10 + 3 = 13.']},
+   {p:'Una receta pide 2/3 de taza de azúcar. Si se prepara solo 3/4 de la receta, ¿cuánta azúcar se usa?',o:['1/2 taza','5/7 de taza','8/9 de taza','5/12 de taza'],c:0,e:'“3/4 de 2/3” es multiplicar: 3/4 × 2/3 = 6/12 = 1/2 taza.',f:['','Sumaste numeradores y denominadores. La palabra “de” significa multiplicar.','Dividiste. Para sacar una fracción de otra se multiplica.','Revisa: 3/4 × 2/3 = (3 × 2)/(4 × 3) = 6/12.']},
+   {p:'¿Cuánto es 2/5 de 350?',o:['140','175','70','875'],c:0,e:'350 ÷ 5 = 70 (un quinto) y 70 × 2 = 140.',f:['','175 es la mitad (1/2), no 2/5.','70 es solo 1/5. Te falta multiplicar por 2.','Multiplicaste por 5/2. Es 2 × 350 ÷ 5.']}],
+  t7:[
+   {p:'¿Qué fracción representa 60%?',o:['1/6','3/5','6/100','2/3'],c:1,e:'60% = 60/100; simplificando entre 20 queda 3/5.',f:['1/6 es aproximadamente 16.7%.','','60% = 60/100, no 6/100 (que sería 6%).','2/3 es aproximadamente 66.7%.']},
+   {p:'Si 18 de 45 estudiantes practican fútbol, ¿qué porcentaje es?',o:['18%','25%','40%','45%'],c:2,e:'18 ÷ 45 = 0.4 y 0.4 × 100 = 40%.',f:['18 es la cantidad de estudiantes, no el porcentaje. Divide 18 ÷ 45.','25% sería la cuarta parte (11.25 de 45).','','45 es el total de estudiantes.']},
+   {p:'Para 4 litros de agua se usan 6 cucharadas de azúcar. ¿Cuántas cucharadas se necesitan para 12 litros con el mismo sabor?',o:['12','14','18','24'],c:2,e:'12 litros es el triple de 4 litros, así que se necesita el triple de azúcar: 6 × 3 = 18.',f:['12 son los litros, no las cucharadas.','Sumaste 8 a las cucharadas. En la proporcionalidad se multiplica, no se suma.','','Es el triple, no el cuádruple: 6 × 3 = 18.']},
+   {p:'¿Cuánto es el 35% de 600?',o:['210','35','175','245'],c:0,e:'0.35 × 600 = 210. También: el 10% es 60, entonces 30% = 180 y 5% = 30; 180 + 30 = 210.',f:['','35 es el porcentaje, no el resultado.','Revisa: 10% de 600 = 60, así que 35% = 60 × 3.5 = 210.','Revisa: 35% de 600 = 0.35 × 600 = 210.']},
+   {p:'Un pantalón cuesta $480 y tiene 25% de descuento. ¿Cuánto se paga?',o:['$120','$360','$455','$600'],c:1,e:'25% de 480 = 120 de descuento. Se paga 480 − 120 = $360.',f:['$120 es el descuento. Hay que restarlo al precio.','','Restaste 25 pesos. El descuento es el 25% del precio: $120.','Sumaste el descuento. Un descuento se resta.']}],
+  t8:[
+   {p:'La unidad básica del SI para la masa es:',o:['Gramo','Kilogramo','Libra','Tonelada'],c:1,e:'La unidad básica de masa en el Sistema Internacional es el kilogramo (kg).',f:['El gramo se usa mucho, pero la unidad básica del SI es el kilogramo.','','La libra no pertenece al Sistema Internacional.','La tonelada no es la unidad básica: equivale a 1 000 kg.']},
+   {p:'La unidad básica del SI para el tiempo es:',o:['Hora','Minuto','Segundo','Día'],c:2,e:'La unidad básica de tiempo en el SI es el segundo (s).',f:['La hora se usa mucho, pero la básica es el segundo.','El minuto se usa mucho, pero la básica es el segundo.','','El día no es la unidad básica: la básica es el segundo.']},
+   {p:'Un viaje dura 3 horas con 20 minutos. ¿Cuántos minutos son?',o:['180','200','320','230'],c:1,e:'3 × 60 = 180 minutos, más 20: 200 minutos.',f:['Te faltó sumar los 20 minutos.','','Una hora tiene 60 minutos, no 100.','Revisa: 3 × 60 = 180, y 180 + 20 = 200.']},
+   {p:'¿Cuántas horas y minutos son 170 minutos?',o:['1 h 70 min','2 h 50 min','1 h 7 min','2 h 10 min'],c:1,e:'170 ÷ 60 = 2 horas exactas (120 min) y sobran 50 minutos: 2 h 50 min.',f:['70 minutos es más de una hora: se puede hacer otra hora completa.','','Una hora tiene 60 minutos, no 100.','2 h = 120 min, y 170 − 120 = 50, no 10.']}],
+  t9:[
+   {p:'¿Cuánto dinero debe Laura por capital?',o:['$32 000','$40 000','$48 000','$60 000'],c:2,e:'3/5 de 80 000 = 3 × 80 000 ÷ 5 = 3 × 16 000 = $48 000.',f:['$32 000 son los 2/5 restantes: los intereses y comisiones.','$40 000 es la mitad. El capital es 3/5.','','Revisa: 80 000 ÷ 5 = 16 000, y 16 000 × 3 = 48 000.']},
+   {p:'¿Qué fracción de la deuda se le perdona al final?',o:['1/8','5/8','3/8','2/10'],c:1,e:'Le perdonan la mitad más 1/8: 1/2 + 1/8 = 4/8 + 1/8 = 5/8.',f:['1/8 es solo el descuento adicional. También le perdonan la mitad.','','3/8 es lo que sí paga: 1 − 5/8.','No se suman numeradores y denominadores. Convierte 1/2 a octavos: 4/8 + 1/8.']},
+   {p:'¿Cuánto es el pago final que debe hacer Laura?',o:['$10 000','$30 000','$40 000','$50 000'],c:1,e:'Paga 1 − 5/8 = 3/8 de 80 000 = 3 × 10 000 = $30 000.',f:['$10 000 es 1/8 de la deuda: solo el descuento adicional.','','$40 000 sería la mitad, sin el descuento adicional.','$50 000 es lo que le perdonan (5/8), no lo que paga.']},
+   {p:'Si divide el pago final en 6 pagos mensuales iguales, ¿cuánto paga cada mes?',o:['$4 000','$5 000','$6 000','$7 500'],c:1,e:'30 000 ÷ 6 = $5 000 al mes.',f:['Revisa la división: 30 000 ÷ 6 = 5 000.','','$6 000 × 6 = 36 000, más que el pago final de $30 000.','$7 500 serían 4 pagos, no 6.']},
+   {p:'¿Qué fracción de la deuda original representa cada pago mensual?',o:['1/6','1/16','3/8','6/80'],c:1,e:'5 000/80 000; simplificando entre 5 000 queda 1/16. Comprueba: 6 × 1/16 = 6/16 = 3/8, lo que paga.',f:['1/6 es la parte del pago final, no de la deuda original de $80 000.','','3/8 es el pago final completo, no cada mensualidad.','Revisa: el pago es 5 000 de 80 000 = 1/16.']}],
+  ae:[
+   {p:'¿Cuál de estos números es irracional?',o:['0.75','−4','√11','2/9'],c:2,t:'t1',e:'√11 = 3.3166… no es exacta ni periódica: es irracional.',f:['0.75 = 3/4 es racional.','−4 es entero.','','2/9 es una fracción: racional.']},
+   {p:'¿Qué propiedad se observa en 3 × (5 × 2) = (3 × 5) × 2?',o:['Conmutativa','Distributiva','Asociativa','Neutro'],c:2,t:'t2',e:'El orden 3, 5, 2 es el mismo; solo se movieron los paréntesis: asociativa.',f:['El orden de los números no cambió; cambiaron los paréntesis.','No hay un número que multiplique a una suma.','','No se suma 0 ni se multiplica por 1.']},
+   {p:'¿Cuál es el MCD de 42 y 56?',o:['7','14','28','168'],c:1,t:'t3',e:'42 = 2 × 3 × 7 y 56 = 2³ × 7. Comunes con menor exponente: 2 × 7 = 14.',f:['7 divide a los dos, pero 14 también y es mayor.','','28 no divide a 42.','168 es el MCM, no el MCD.']},
+   {p:'Resuelve 12 − 2 × [3 + (−5)].',o:['−20','16','8','−4'],c:1,t:'t4',e:'[3 + (−5)] = −2 → 2 × (−2) = −4 → 12 − (−4) = 12 + 4 = 16.',f:['Restaste 12 − 2 antes de multiplicar. La multiplicación va primero.','','Restar −4 es sumar 4: 12 + 4 = 16.','−4 es solo 2 × (−2). Falta 12 − (−4).']},
+   {p:'¿Cuánto es (−1)⁷ + (−2)²?',o:['−5','3','5','−3'],c:1,t:'t5',e:'(−1)⁷ = −1 (exponente impar) y (−2)² = 4 (par): −1 + 4 = 3.',f:['(−2)² es positivo: 4, no −4.','','(−1)⁷ es −1 porque el exponente es impar.','Revisa signos: −1 + 4 = 3.']},
+   {p:'¿Cuál es el resultado de 3/8 + 1/6?',o:['4/14','13/24','4/48','1/2'],c:1,t:'t6',e:'MCM(8, 6) = 24: 3/8 = 9/24 y 1/6 = 4/24. Suma: 13/24.',f:['No se suman los denominadores.','','No se multiplican los denominadores dejando los numeradores igual.','1/2 = 12/24, pero el resultado es 13/24.']},
+   {p:'¿Cuánto es el 15% de 240?',o:['24','30','36','16'],c:2,t:'t7',e:'10% de 240 = 24 y 5% = 12: 24 + 12 = 36.',f:['24 es el 10%. Falta el 5%.','30 sería el 12.5%.','','Revisa: 0.15 × 240 = 36.']},
+   {p:'Si 3 kg de queso cuestan $135, ¿cuánto cuestan 7 kg?',o:['$270','$300','$315','$405'],c:2,t:'t7',e:'Un kilo cuesta 135 ÷ 3 = $45; 7 kg cuestan 45 × 7 = $315.',f:['$270 son 6 kg.','Revisa: 1 kg = $45, y 45 × 7 = 315.','','$405 son 9 kg.']},
+   {p:'Una clase dura 4 horas con 15 minutos. ¿Cuántos minutos son?',o:['415','255','240','265'],c:1,t:'t8',e:'4 × 60 = 240, más 15: 255 minutos.',f:['Una hora tiene 60 minutos, no 100.','','Te faltó sumar los 15 minutos.','Revisa: 240 + 15 = 255.']},
+   {p:'Una cuenta tiene saldo de −$40, se depositan $200 y se retiran $175. ¿Cuál es el saldo final?',o:['$15','−$15','$335','−$415'],c:1,t:'t4',e:'−40 + 200 = 160; 160 − 175 = −15.',f:['Revisa el signo: 160 − 175 = −15.','','Los retiros se restan, no se suman.','El depósito suma: −40 + 200 = 160.']}]
+  };
+  const LET='ABCD';
+  let st={};try{st=JSON.parse(localStorage.getItem(PK)||'{}')||{};}catch(e){st={};}
+  const guarda=()=>{try{localStorage.setItem(PK,JSON.stringify(st));}catch(e){}};
+  const yo=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+  function enviar(det){if(window.VISTA_PROFE)return;const a=yo();if(!a)return;const b=new URLSearchParams({tipo:'acceso',nombre:a.nombre,grupo:a.grupo,asignatura:ASIG,accion:'Guía examen global',detalle:det});
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(URL,b))return;}catch(e){}fetch(URL,{method:'POST',mode:'no-cors',body:b,keepalive:true}).catch(()=>{});}
+  // st[t][i] = {ok:bool (acertó), pri:bool (a la primera), int:[opciones elegidas]}
+  function pinta(t){
+    const box=art.querySelector('.gx-q[data-t="'+t+'"]');if(!box)return;
+    box.innerHTML='<p class="gx-h">Reactivos</p>'+Q[t].map((q,i)=>{const s=(st[t]||{})[i]||{int:[]};
+      return '<div class="gx-r" data-i="'+i+'"><p class="gx-p"><b>'+(i+1)+'.</b> '+q.p+'</p><div class="gx-o">'+q.o.map((o,k)=>{const el=s.int.includes(k);
+        return '<button type="button" data-k="'+k+'" class="'+(el?(k===q.c?'ok':'mal'):'')+'"'+(s.ok?' disabled':'')+'><span>'+LET[k]+'</span>'+o+'</button>';}).join('')+'</div>'+
+        '<div class="gx-f">'+fb(q,s)+'</div></div>';}).join('');
+    resumen(t);
+  }
+  function fb(q,s){if(!s.int.length)return '';const k=s.int[s.int.length-1];
+    if(k===q.c)return '<p class="gx-bien">✔ '+(s.pri?'¡Correcto a la primera!':'¡Ahora sí!')+' '+q.e+'</p>';
+    return '<p class="gx-error">✘ '+q.f[k]+'</p><p class="gx-otra">Piénsalo otra vez y elige otra opción.</p>';}
+  function resumen(t){const L=Q[t],S=st[t]||{},hechos=L.filter((_,i)=>S[i]&&S[i].ok).length,pri=L.filter((_,i)=>S[i]&&S[i].pri).length;
+    const sp=art.querySelector('.gx-t[data-t="'+t+'"] .gx-s');if(sp)sp.textContent=hechos?(hechos===L.length?'✔ '+pri+'/'+L.length+' a la primera':hechos+'/'+L.length):'';
+    if(t==='ae')final();prog();}
+  function prog(){let tot=0,hech=0,pri=0;Object.keys(Q).forEach(t=>{Q[t].forEach((_,i)=>{tot++;const s=(st[t]||{})[i];if(s&&s.ok){hech++;if(s.pri)pri++;}});});
+    const p=Math.round(hech/tot*100);
+    art.querySelector('#gx-prog').innerHTML='<div class="gx-bar"><span style="width:'+p+'%"></span></div><p>Llevas <b>'+hech+' de '+tot+'</b> reactivos'+(hech?' · <b>'+pri+'</b> correctos a la primera':'')+'.</p>';}
+  function final(){const L=Q.ae,S=st.ae||{},box=art.querySelector('#gx-res');
+    if(!L.every((_,i)=>S[i]&&S[i].ok)){box.innerHTML='';return;}
+    const bien=L.filter((_,i)=>S[i].pri).length,rep=[...new Set(L.filter((_,i)=>!S[i].pri).map(q=>q.t))];
+    box.innerHTML='<div class="gx-fin"><p class="gx-cal">Resultado: <b>'+bien+' de '+L.length+'</b> correctos a la primera</p>'+
+      '<p>'+(bien>=9?'¡Excelente! Estás listo para el examen.':bien>=7?'Vas bien. Repasa los temas en los que fallaste.':'Te conviene repasar antes del examen. Empieza por estos temas.')+'</p>'+
+      (rep.length?'<p>Repasa: '+rep.map(t=>'<a href="#" data-ir="'+t+'">'+TN[t]+'</a>').join(' · ')+'</p>':'')+'</div>';
+    if(!(st._env)){st._env=1;guarda();enviar('Autoevaluación: '+bien+'/10');}
+  }
+  art.addEventListener('click',e=>{
+    const ir=e.target.closest('[data-ir]');if(ir){e.preventDefault();const d=art.querySelector('.gx-t[data-t="'+ir.dataset.ir+'"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+    const b=e.target.closest('.gx-o button');if(!b||b.disabled)return;
+    const r=b.closest('.gx-r'),t=r.closest('.gx-q').dataset.t,i=+r.dataset.i,k=+b.dataset.k,q=Q[t][i];
+    st[t]=st[t]||{};const s=st[t][i]=st[t][i]||{int:[]};if(s.int.includes(k))return;
+    s.int.push(k);if(k===q.c){s.ok=true;s.pri=s.int.length===1;}
+    guarda();pinta(t);
+    const nr=art.querySelector('.gx-q[data-t="'+t+'"] .gx-r[data-i="'+i+'"] .gx-f');if(nr&&nr.scrollIntoView&&k!==q.c)nr.scrollIntoView({block:'nearest'});
+    if(t!=='ae'&&Q[t].every((_,j)=>st[t][j]&&st[t][j].ok)&&!(st._e&&st._e[t])){st._e=st._e||{};st._e[t]=1;guarda();enviar(TN[t]+': '+Q[t].filter((_,j)=>st[t][j].pri).length+'/'+Q[t].length+' a la primera');}
+  });
+  art.querySelector('#gx-reset').onclick=()=>{if(!confirm('¿Borrar todas tus respuestas de la guía?'))return;st={};guarda();Object.keys(Q).forEach(pinta);};
+  Object.keys(Q).forEach(pinta);
+})();
 </script>
 </body>
 </html>
