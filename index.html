@@ -433,6 +433,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 .gx-o button[disabled]{cursor:default}.gx-o button[disabled]:not(.ok){opacity:.6}
 .gx-f p{margin:8px 0 0;padding:8px 10px;border-radius:8px;font-size:.95em}.gx-bien{background:#e8f6ee;color:#1d6b3d}.gx-error{background:#fdecec;color:#9b1c1c}.gx-f p.gx-otra{background:none;padding:2px 10px;color:#666;font-size:.88em}
 .gx-fin{margin-top:12px;padding:12px 14px;border-radius:10px;background:#eef2fb}.gx-cal{font-size:1.15em;margin:0 0 4px}
+.gx-ins{background:#fff3d6;border-radius:8px;padding:8px 12px;font-size:.95em}
 .gx-final{border-style:solid;border-color:#2e9e5b}.gx-pie{margin-top:6px}
 </style>
 </head>
@@ -533,7 +534,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     <h2><a href="#insignias">Mis insignias</a></h2>
     <p>Gana medallas por cada propósito formativo: <b>bronce</b> por ver el video, <b>plata</b> por practicar y <b>oro</b> por dominar el tema. También hay insignias especiales por constancia.</p>
     <p class="note"><b>Actividad extra:</b> tus insignias suman puntos adicionales a tu calificación del parcial. Son voluntarias: no restan, solo suman.</p>
-    <div class="swrap"><table class="stab sinfo iscale"><tr><th>Puntos de insignias</th><th>Valor extra</th></tr><tr><td>10 a 19</td><td>+0.2</td></tr><tr><td>20 a 29</td><td>+0.4</td></tr><tr><td>30 a 39</td><td>+0.6</td></tr><tr><td>40 a 50</td><td>+1.0</td></tr></table></div>
+    <div class="swrap"><table class="stab sinfo iscale"><tr><th>Puntos de insignias</th><th>Valor extra</th></tr><tr><td>10 a 19</td><td>+0.2</td></tr><tr><td>20 a 29</td><td>+0.4</td></tr><tr><td>30 a 39</td><td>+0.6</td></tr><tr><td>40 o más</td><td>+1.0</td></tr></table></div>
     <div id="ins-area" class="ins"></div>
   </article>
 
@@ -549,6 +550,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     <div class="meta"><time datetime="2026-12-07">7 de diciembre de 2026</time><span class="tag pfc">Examen global</span><span class="tag">guía interactiva</span><span class="tag">PF1–PF7</span></div>
     <h2><a href="#guia-examen">Guía interactiva para el examen global</a></h2>
     <p>El examen tiene 25 preguntas de opción múltiple: <b>conocimiento</b> (1 punto cada una), <b>comprensión</b> (2 puntos) y <b>aplicación</b> (3 puntos). Aquí repasas los 9 temas que entran: abre cada tema, lee la explicación y el ejemplo resuelto, y contesta los reactivos. Si te equivocas, te explicamos por qué y puedes intentarlo otra vez.</p>
+    <p class="gx-ins">🏅 <b>Gana insignias especiales:</b> <b>Repaso completo</b> (2 pts) al terminar los 9 temas y <b>Listo para el examen</b> (3 pts) al sacar 8/10 o más a la primera en la autoevaluación. Cuentan para tu valor extra.</p>
     <div class="gx-prog" id="gx-prog" aria-live="polite"></div>
     <p class="gx-tip">Consejo: resuelve en tu cuaderno y luego busca tu resultado entre las opciones. Si no aparece, revisa los signos y el orden de las operaciones.</p>
 
@@ -1784,10 +1786,10 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
   const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm252', PK='progreso_pm1';
   const PF={pf1:'Lógica matemática',pf2:'El concepto de conteo',pf3:'Naturales y enteros',pf4:'Fracciones y porcentajes',pf5:'Potencias y raíces',pf6:'La medición',pf7:'Operaciones combinadas'};
   const NIV=[['bronce','Bronce',1,'Ve al menos el 80% del video'],['plata','Plata',2,'Saca 8/10 o más en una ronda de Práctica'],['oro','Oro',3,'Saca 5/5 en la autoevaluación o 10/10 en una ronda de Práctica']];
-  const ESP=[['constante','Constante',2,'Entra al blog 5 días distintos'],['cientifico','Científico',2,'Usa los 7 simuladores'],['maratonista','Maratonista',2,'Completa 5 rondas de Práctica'],['semestre','Semestre completo',2,'Gana el oro en los 7 propósitos']];
+  const ESP=[['constante','Constante',2,'Entra al blog 5 días distintos'],['cientifico','Científico',2,'Usa los 7 simuladores'],['maratonista','Maratonista',2,'Completa 5 rondas de Práctica'],['semestre','Semestre completo',2,'Gana el oro en los 7 propósitos'],['repaso','Repaso completo',2,'Termina los 9 temas de la guía del examen global'],['examen','Listo para el examen',3,'Saca 8/10 o más a la primera en la autoevaluación de la guía del examen']];
   const MAX=7*6+ESP.reduce((s,e)=>s+e[2],0);
   const yo=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
-  const blank=()=>({video:{},prac:{},auto:{},dias:[],sims:[],rondas:0,ins:{}});
+  const blank=()=>({video:{},prac:{},auto:{},dias:[],sims:[],rondas:0,ins:{},gtemas:[],gauto:0});
   function load(){ let p=null; try{p=JSON.parse(localStorage.getItem(PK)||'null');}catch(e){} const a=yo(); if(!p||!a||p.quien!==a.nombre+'|'+a.grupo){ p=blank(); if(a) p.quien=a.nombre+'|'+a.grupo; } return Object.assign(blank(),p); }
   function save(p){ try{localStorage.setItem(PK,JSON.stringify(p));}catch(e){} }
   let P=load();
@@ -1807,6 +1809,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     if(acc==='Entró al blog'){ const d=hoy(); if(!P.dias.includes(d)) P.dias.push(d); }
     else if(acc==='Autoevaluación'){ const k=pfDe(det), m=det.match(/(\d)\/5/); if(k&&m) P.auto[k]=Math.max(P.auto[k]||0,+m[1]); }
     else if(acc==='Práctica'&&!/incompleta/.test(det)){ const k=pfDe(det), m=det.match(/(\d+)\/10/); if(k&&m){ P.prac[k]=Math.max(P.prac[k]||0,+m[1]); P.rondas++; } }
+    else if(acc==='Guía examen global'){ const m=det.match(/^Autoevaluaci[oó]n:\s*(\d+)\/10/i); if(m) P.gauto=Math.max(P.gauto||0,+m[1]); else { const t=det.replace(/:.*$/,'').trim(); if(t&&!P.gtemas.includes(t)) P.gtemas.push(t); } }
     else if(acc==='Usó simulador'){ const k=pfDe(det); if(k&&!P.sims.includes(k)) P.sims.push(k); }
     save(P); evaluar();
   }
@@ -1829,6 +1832,8 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     if(p.sims.length>=7) g.cientifico=1;
     if(p.rondas>=5) g.maratonista=1;
     if(Object.keys(PF).every(k=>g['oro_'+k])) g.semestre=1;
+    if((p.gtemas||[]).length>=9) g.repaso=1;
+    if((p.gauto||0)>=8) g.examen=1;
     return g;
   }
   const info=id=>{ const [n,k]=id.split('_'); if(k){const x=NIV.find(z=>z[0]===n);return {nom:x[1]+' · '+k.toUpperCase()+' '+PF[k],pts:x[2],tipo:'Insignia '+x[1].toLowerCase()};} const e=ESP.find(z=>z[0]===id); return {nom:e[1],pts:e[2],tipo:'Insignia especial'}; };
@@ -1856,7 +1861,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     h+='<div class="igrid">'+Object.keys(PF).map(k=>{ const n=k.slice(2);
       return '<div class="icard" data-pf="'+n+'"><div class="ict"><span class="pf-n">'+k.toUpperCase()+'</span> '+PF[k]+'</div><div class="imeds">'+NIV.map(x=>medalla(x[0],P.ins[x[0]+'_'+k],x[1]+': '+x[3])).join('')+'</div>'+
         '<ul class="icrit">'+NIV.map(x=>'<li class="'+(P.ins[x[0]+'_'+k]?'ok':'')+'">'+(P.ins[x[0]+'_'+k]?'✔ ':'')+'<b>'+x[1]+'</b> ('+x[2]+' pt'+(x[2]>1?'s':'')+'): '+x[3]+'</li>').join('')+'</ul></div>'; }).join('')+'</div>';
-    const prog={constante:P.dias.length+'/5 días',cientifico:P.sims.length+'/7 simuladores',maratonista:Math.min(P.rondas,5)+'/5 rondas',semestre:Object.keys(PF).filter(k=>P.ins['oro_'+k]).length+'/7 oros'};
+    const prog={constante:P.dias.length+'/5 días',cientifico:P.sims.length+'/7 simuladores',maratonista:Math.min(P.rondas,5)+'/5 rondas',semestre:Object.keys(PF).filter(k=>P.ins['oro_'+k]).length+'/7 oros',repaso:Math.min((P.gtemas||[]).length,9)+'/9 temas',examen:(P.gauto?'mejor resultado '+P.gauto+'/10':'sin intentar')};
     h+='<h3 class="ih3">Insignias especiales</h3><div class="iesp">'+ESP.map(e=>'<div class="iespc'+(P.ins[e[0]]?' ok':'')+'"><span class="med esp'+(P.ins[e[0]]?'':' off')+'"><span>★</span></span><div><b>'+e[1]+'</b> · '+e[2]+' pts<br><span class="snote">'+e[3]+' · '+prog[e[0]]+'</span></div></div>').join('')+'</div>';
     h+='<p class="snote">Tus insignias se guardan en este celular o computadora y le llegan a tu profesor en cuanto las ganas.</p>';
     box.innerHTML=h;
