@@ -436,9 +436,28 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 .gx-fecha{background:#fde8e8;border-left:5px solid #d33;border-radius:0 8px 8px 0;padding:9px 12px;font-size:1.02em}
 .gx-ins{background:#fff3d6;border-radius:8px;padding:8px 12px;font-size:.95em}
 .gx-final{border-style:solid;border-color:#2e9e5b}.gx-pie{margin-top:6px}
+
+.aviso-cierre{position:relative;z-index:60;background:#1e2a6e;color:#fff;padding:10px 16px;font-size:.95em;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.gx-cerr{display:none;background:#eef2fb;border-radius:8px;padding:8px 12px;font-size:.92em}body.cerrado .gx-cerr{display:block}body.cerrado .gx-ins{display:none}
 </style>
 </head>
 <body>
+<script>
+// CIERRE DEL BLOG: desde el 9 de diciembre de 2026 a las 10:00 p. m. (hora del centro de México) el blog queda en solo lectura:
+// se puede consultar todo, pero ya no se registran entradas, prácticas, guía, avisos ni insignias. El profesor (?vista=profe) no se ve afectado.
+(function(){
+  const CIERRE=Date.parse('2026-12-09T22:00:00-06:00');
+  const profe=new URLSearchParams(location.search).get('vista')==='profe';
+  if(profe||Date.now()<CIERRE)return;
+  window.BLOG_CERRADO=true;
+  const LOG='script.google.com/macros/s/AKfycbwHq';
+  const f0=window.fetch.bind(window);window.fetch=(u,o)=>String(u).includes(LOG)&&o&&String(o.method||'GET').toUpperCase()==='POST'?Promise.resolve(new Response('{"ok":false,"cerrado":true}')):f0(u,o);
+  if(navigator.sendBeacon){const b0=navigator.sendBeacon.bind(navigator);navigator.sendBeacon=(u,d)=>String(u).includes(LOG)?true:b0(u,d);}
+  document.addEventListener('DOMContentLoaded',()=>{document.body.classList.add('cerrado');const d=document.createElement('div');d.className='aviso-cierre';
+    d.innerHTML='🔒 <b>Blog en solo lectura</b> desde el 9 de dic., 10:00 p. m. Puedes consultar todo; ya no se registran prácticas ni insignias.';
+    document.body.insertBefore(d,document.body.firstChild);});
+})();
+</script>
 <header class="top">
   <div class="formulas" aria-hidden="true"><span style="top:10%;right:4%">a² + b² = c²</span><span style="top:44%;right:20%">p ∧ q → r</span><span style="top:66%;right:3%">√144 = 12</span><span style="top:24%;right:32%">¾ = 0.75 = 75%</span></div>
   <div class="wrap">
@@ -553,6 +572,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     <p>El examen tiene 25 preguntas de opción múltiple: <b>conocimiento</b> (1 punto cada una), <b>comprensión</b> (2 puntos) y <b>aplicación</b> (3 puntos). Aquí repasas los 9 temas que entran: abre cada tema, lee la explicación y el ejemplo resuelto, y contesta los reactivos. Si te equivocas, te explicamos por qué y puedes intentarlo otra vez.</p>
     <p class="gx-ins">🏅 <b>Gana insignias especiales:</b> <b>Repaso completo</b> (2 pts) al terminar los 9 temas y <b>Listo para el examen</b> (3 pts) al sacar 8/10 o más a la primera en la autoevaluación. Cuentan para tu valor extra.</p>
     <p class="gx-fecha">📅 <b>El examen global es el miércoles 9 de diciembre de 2026.</b> <span id="gx-falta"></span></p>
+    <p class="gx-cerr">🔒 El blog cerró el 9 de diciembre a las 10:00 p. m. Puedes seguir practicando con la guía, pero ya no cuenta para insignias.</p>
     <div class="gx-prog" id="gx-prog" aria-live="polite"></div>
     <p class="gx-tip">Consejo: resuelve en tu cuaderno y luego busca tu resultado entre las opciones. Si no aparece, revisa los signos y el orden de las operaciones.</p>
 
@@ -1126,7 +1146,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     if(ya!==hoy){ enviar('Entró al blog',location.hash.replace('#','')); try{sessionStorage.setItem(k,hoy);}catch(e){} }
   }
   function mostrar(){
-    if(window.VISTA_PROFE){ gate.hidden=true; document.body.classList.remove('gated'); who.hidden=true; return; }
+    if(window.VISTA_PROFE||window.BLOG_CERRADO){ gate.hidden=true; document.body.classList.remove('gated'); who.hidden=true; return; }
     if(yo){ gate.hidden=true; document.body.classList.remove('gated'); who.hidden=false; whoN.textContent=yo.nombre+' ('+yo.grupo+')'; entrada(); }
     else { gate.hidden=false; document.body.classList.add('gated'); who.hidden=true; setTimeout(()=>document.getElementById('who-nombre').focus(),50); }
   }
@@ -1807,6 +1827,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
   window.fetch=function(url,opts){ try{ if(String(url)===URL&&opts&&opts.body instanceof URLSearchParams&&!opts.__ins) observar(opts.body); }catch(e){} return ofetch(url,opts); };
   let ultimo='';
   function observar(b){
+    if(window.BLOG_CERRADO) return;
     if(b.get('tipo')!=='acceso'||/^Insignia/.test(b.get('accion')||'')) return;
     const firma=b.toString(); if(firma===ultimo) return; ultimo=firma;   // evita contar dos veces el mismo envío
     P=load(); const acc=b.get('accion'), det=b.get('detalle')||'';
@@ -1958,7 +1979,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
   let st={};try{st=JSON.parse(localStorage.getItem(PK)||'{}')||{};}catch(e){st={};}
   const guarda=()=>{try{localStorage.setItem(PK,JSON.stringify(st));}catch(e){}};
   const yo=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
-  function enviar(det){if(window.VISTA_PROFE)return;const a=yo();if(!a)return;const b=new URLSearchParams({tipo:'acceso',nombre:a.nombre,grupo:a.grupo,asignatura:ASIG,accion:'Guía examen global',detalle:det});
+  function enviar(det){if(window.VISTA_PROFE||window.BLOG_CERRADO)return;const a=yo();if(!a)return;const b=new URLSearchParams({tipo:'acceso',nombre:a.nombre,grupo:a.grupo,asignatura:ASIG,accion:'Guía examen global',detalle:det});
     try{if(navigator.sendBeacon&&navigator.sendBeacon(URL,b))return;}catch(e){}fetch(URL,{method:'POST',mode:'no-cors',body:b,keepalive:true}).catch(()=>{});}
   // st[t][i] = {ok:bool (acertó), pri:bool (a la primera), int:[opciones elegidas]}
   function pinta(t){
