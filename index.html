@@ -492,9 +492,10 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
   <form class="gate-card" id="who-form" novalidate>
     <p class="lbl">Antes de entrar</p>
     <h2>¿Quién eres?</h2>
-    <p>Escribe tu nombre y tu grupo. Solo lo pedimos una vez en este celular o computadora.</p>
+    <p>Escribe tu nombre, tu grupo y el código de esta asignatura. Solo lo pedimos una vez en este celular o computadora.</p>
     <label for="who-nombre">Nombre completo<input id="who-nombre" type="text" autocomplete="name" maxlength="80" required></label>
     <label for="who-grupo">Grupo<input id="who-grupo" type="text" placeholder="ej. 1° 2" maxlength="20" required></label>
+    <label for="who-codigo">Código de la asignatura<input id="who-codigo" type="text" autocomplete="off" autocapitalize="characters" maxlength="20" placeholder="te lo da tu profesor" required></label>
     <p class="gate-note">El profesor registra qué días entras al blog y qué videos o archivos abres, para dar seguimiento a tu estudio. No se guarda nada más.</p>
     <button class="btn" type="submit">Entrar</button>
     <p class="reg-msg err" id="who-msg" aria-live="polite"></p>
@@ -1020,7 +1021,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
   // fechas del profesor (desde la app) + fechas fijas del blog (evaluaciones.json), sin repetir
   window.cargarEvals=()=>Promise.all([blogPub().then(d=>d&&d.ok&&Array.isArray(d.evals)?d.evals:[]).catch(()=>[]),fetch('evaluaciones.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])])
     .then(([a,b])=>{const k=e=>(e.fecha||'')+'|'+String(e.titulo||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();const vis=new Set(a.map(k));return a.length?a.concat(b.filter(e=>e.siempre&&!vis.has(k(e)))):b;});
-  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', KEY='alumno_pm252';
+  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', KEY='alumno_pm1_252';
   const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const yo=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
   const leidos=()=>{try{return JSON.parse(localStorage.getItem('avisos_ok_'+ASIG)||'[]');}catch(e){return [];}};
@@ -1128,7 +1129,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 
 <script>
 (function(){
-  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm252';
+  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm1_252';
   const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}};
   const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   const gate=document.getElementById('who-gate'), form=document.getElementById('who-form'), msg=document.getElementById('who-msg');
@@ -1155,6 +1156,8 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
     const n=document.getElementById('who-nombre').value.trim().replace(/\s+/g,' '), g=document.getElementById('who-grupo').value.trim();
     if(n.split(' ').length<2){ msg.textContent='Escribe tu nombre y al menos un apellido.'; return; }
     if(!g){ msg.textContent='Escribe tu grupo.'; return; }
+    const cd=(document.getElementById('who-codigo').value||'').toUpperCase().replace(/\s+/g,'');let hh=5381;for(const ch of cd)hh=(Math.imul(hh,33)^ch.charCodeAt(0))>>>0;
+    if(hh.toString(16)!=='af7feea9'){ msg.textContent=cd?'Ese código no es de esta asignatura. Pídelo a tu profesor.':'Escribe el código de la asignatura.'; return; }
     msg.textContent=''; yo={nombre:n,grupo:g}; set(KEY,yo); mostrar();
   });
   document.getElementById('whoami-x').addEventListener('click',()=>{ try{localStorage.removeItem(KEY);sessionStorage.removeItem('entrada_'+ASIG);}catch(e){} yo=null; form.reset(); mostrar(); });
@@ -1178,7 +1181,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 
 <script>
 (function(){
-  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm252';
+  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm1_252';
   const Q=[{"id": "pf1", "pf": 1, "t": "Lógica matemática", "n": "PF1", "q": [{"p": "¿Cuál de estas frases es una proposición?", "o": ["¿Qué hora es?", "¡Cierra la puerta!", "El 9 es un número par.", "x + 2 = 5"], "c": 2, "e": "Es una afirmación que se puede calificar: es falsa. Una proposición falsa también es proposición."}, {"p": "Si p es verdadera y q es falsa, ¿cuánto vale p ∧ q?", "o": ["Verdadera", "Falsa", "Depende del contexto", "No se puede saber"], "c": 1, "e": "La conjunción (y) solo es verdadera cuando las dos son verdaderas."}, {"p": "Si p es verdadera y q es falsa, ¿cuánto vale p ∨ q?", "o": ["Verdadera", "Falsa", "Depende del contexto", "No se puede saber"], "c": 0, "e": "La disyunción (o) es verdadera si al menos una es verdadera."}, {"p": "La condicional p → q solo es falsa cuando…", "o": ["p es F y q es V", "p y q son falsas", "p es V y q es F", "p y q son verdaderas"], "c": 2, "e": "Una promesa solo se rompe si se cumple la condición (p) y no pasa lo prometido (q)."}, {"p": "¿Cómo se simboliza “no p”?", "o": ["p ∧ q", "¬p", "p → q", "p ∨ q"], "c": 1, "e": "¬ es la negación: cambia el valor de verdad."}]}, {"id": "pf2", "pf": 2, "t": "El concepto de conteo", "n": "PF2", "q": [{"p": "¿En qué base contaban los mayas?", "o": ["5", "10", "20", "60"], "c": 2, "e": "Los mayas usaban un sistema vigesimal (base 20)."}, {"p": "En numeración maya, una barra y tres puntos valen…", "o": ["4", "8", "13", "53"], "c": 1, "e": "Barra = 5 y cada punto = 1: 5 + 3 = 8."}, {"p": "¿Quién difundió en Europa el sistema indoarábigo con el Liber Abaci?", "o": ["Al-Juarismi", "Leonardo de Pisa (Fibonacci)", "Pitágoras", "Euclides"], "c": 1, "e": "Leonardo de Pisa lo publicó en 1202."}, {"p": "“5”, “V” y “|||||” son…", "o": ["Tres números distintos", "Numerales distintos del mismo número", "Números naturales distintos", "Solo “5” es un número"], "c": 1, "e": "El número es la idea de cantidad; los numerales son sus símbolos."}, {"p": "En 4 072, ¿cuánto vale el 7?", "o": ["7", "70", "700", "7 000"], "c": 1, "e": "Está en el lugar de las decenas: 7 × 10 = 70."}]}, {"id": "pf3", "pf": 3, "t": "Números naturales y enteros", "n": "PF3", "q": [{"p": "−9 + 4 =", "o": ["−13", "−5", "5", "13"], "c": 1, "e": "Signos distintos: se restan (9 − 4 = 5) y queda el signo del mayor (−)."}, {"p": "(−6)(−3) =", "o": ["−18", "−9", "9", "18"], "c": 3, "e": "Menos por menos da más: 6 × 3 = 18."}, {"p": "¿Qué propiedad es 5(3 + 2) = 15 + 10?", "o": ["Conmutativa", "Asociativa", "Distributiva", "Cerradura"], "c": 2, "e": "Se multiplica el 5 por cada sumando."}, {"p": "La factorización en primos de 36 es…", "o": ["4 × 9", "2² × 3²", "6²", "2 × 18"], "c": 1, "e": "36 = 2 × 2 × 3 × 3; las otras opciones usan números que no son primos."}, {"p": "El mínimo común múltiplo (MCM) de 4 y 6 es…", "o": ["2", "12", "24", "10"], "c": 1, "e": "Múltiplos de 4: 4, 8, 12…; de 6: 6, 12… El primero en común es 12."}]}, {"id": "pf4", "pf": 4, "t": "Fracciones y porcentajes", "n": "PF4", "q": [{"p": "¿Cuánto es 3/4 de 40?", "o": ["10", "30", "34", "120"], "c": 1, "e": "40 ÷ 4 = 10 y 10 × 3 = 30."}, {"p": "¿Qué fracción es equivalente a 2/3?", "o": ["3/4", "4/9", "8/12", "2/6"], "c": 2, "e": "2 × 4 = 8 y 3 × 4 = 12."}, {"p": "1/2 + 1/4 =", "o": ["2/6", "1/6", "3/4", "2/4"], "c": 2, "e": "1/2 = 2/4, y 2/4 + 1/4 = 3/4. No se suman los denominadores."}, {"p": "¿Cuánto es el 25% de 80?", "o": ["8", "20", "25", "32"], "c": 1, "e": "25% = 0.25 y 80 × 0.25 = 20."}, {"p": "Si 4 cuadernos cuestan $120, ¿cuánto cuestan 6?", "o": ["$80", "$150", "$180", "$720"], "c": 2, "e": "Proporción directa: uno cuesta $30 y 6 × 30 = $180."}]}, {"id": "pf5", "pf": 5, "t": "Potencias y raíces", "n": "PF5", "q": [{"p": "3⁴ =", "o": ["12", "64", "81", "7"], "c": 2, "e": "3 × 3 × 3 × 3 = 81."}, {"p": "2³ · 2⁵ =", "o": ["2⁸", "2¹⁵", "4⁸", "2²"], "c": 0, "e": "Misma base al multiplicar: se suman los exponentes (3 + 5 = 8)."}, {"p": "5⁰ =", "o": ["0", "1", "5", "No existe"], "c": 1, "e": "Todo número distinto de cero elevado a 0 es 1."}, {"p": "2⁻² =", "o": ["−4", "−1/4", "1/4", "4"], "c": 2, "e": "El exponente negativo es el inverso: 1/2² = 1/4."}, {"p": "³√125 =", "o": ["5", "25", "41.6", "375"], "c": 0, "e": "5 × 5 × 5 = 125."}]}, {"id": "pf6", "pf": 6, "t": "La medición", "n": "PF6", "q": [{"p": "¿Cuál es la unidad de masa del Sistema Internacional?", "o": ["Gramo", "Libra", "Kilogramo", "Tonelada"], "c": 2, "e": "El SI usa el kilogramo (kg)."}, {"p": "3.5 km son…", "o": ["35 m", "350 m", "3 500 m", "35 000 m"], "c": 2, "e": "1 km = 1 000 m, así que 3.5 × 1 000 = 3 500 m."}, {"p": "0.00042 en notación científica es…", "o": ["4.2 × 10⁴", "4.2 × 10⁻⁴", "42 × 10⁻⁵", "0.42 × 10⁻³"], "c": 1, "e": "Se recorre el punto 4 lugares a la derecha: exponente −4, con una cifra del 1 al 9 antes del punto."}, {"p": "6 × 10⁵ es igual a…", "o": ["60 000", "600 000", "6 000 000", "30"], "c": 1, "e": "Se recorre el punto 5 lugares: 600 000."}, {"p": "En un mapa a escala 1 : 100 000, 3 cm son en la realidad…", "o": ["3 m", "300 m", "3 km", "30 km"], "c": 2, "e": "3 × 100 000 = 300 000 cm = 3 000 m = 3 km."}]}, {"id": "pf7", "pf": 7, "t": "Operaciones combinadas", "n": "PF7", "q": [{"p": "6 + 4 × 2 =", "o": ["20", "14", "12", "16"], "c": 1, "e": "Primero se multiplica: 4 × 2 = 8, y luego 6 + 8 = 14."}, {"p": "(6 + 4) × 2 =", "o": ["14", "12", "20", "16"], "c": 2, "e": "Primero el paréntesis: 10 × 2 = 20."}, {"p": "18 ÷ 3 × 2 =", "o": ["3", "12", "9", "6"], "c": 1, "e": "Mismo nivel, de izquierda a derecha: 18 ÷ 3 = 6 y 6 × 2 = 12."}, {"p": "5 − 12 =", "o": ["7", "−7", "17", "−17"], "c": 1, "e": "Restar es sumar el opuesto: 5 + (−12) = −7."}, {"p": "3² + √16 ÷ 2 =", "o": ["6.5", "11", "13", "10"], "c": 1, "e": "Potencias y raíces: 9 + 4 ÷ 2; luego la división: 9 + 2 = 11."}]}];
   const box=document.getElementById('quiz'), chips=[...document.querySelectorAll('.qchip')];
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1382,7 +1385,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 </script>
 <script>
 (function(){
-  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm252';
+  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm1_252';
   // ---------- utilidades ----------
   const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -1592,7 +1595,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 </script>
 <script>
 (function(){
-  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm252';
+  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm1_252';
   const $=s=>document.querySelector(s), area=$('#sim-area'), sel=$('#sim-temas');
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const M=n=>String(n).replace(/-/g,'−');
@@ -1807,7 +1810,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 </script>
 <script>
 (function(){
-  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm252', PK='progreso_pm1';
+  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm1_252', PK='progreso_pm1';
   const PF={pf1:'Lógica matemática',pf2:'El concepto de conteo',pf3:'Naturales y enteros',pf4:'Fracciones y porcentajes',pf5:'Potencias y raíces',pf6:'La medición',pf7:'Operaciones combinadas'};
   const NIV=[['bronce','Bronce',1,'Ve al menos el 80% del video'],['plata','Plata',2,'Saca 8/10 o más en una ronda de Práctica'],['oro','Oro',3,'Saca 5/5 en la autoevaluación o 10/10 en una ronda de Práctica']];
   const ESP=[['constante','Constante',2,'Entra al blog 5 días distintos'],['cientifico','Científico',2,'Usa los 7 simuladores'],['maratonista','Maratonista',2,'Completa 5 rondas de Práctica'],['semestre','Semestre completo',2,'Gana el oro en los 7 propósitos'],['repaso','Repaso completo',2,'Termina los 9 temas de la guía del examen global'],['examen','Listo para el examen',3,'Saca 8/10 o más a la primera en la autoevaluación de la guía del examen']];
@@ -1908,7 +1911,7 @@ table.cal td .dots i{width:8px;height:8px;border-radius:50%}
 <script>
 /* Guía interactiva para el examen global: reactivos con explicación de cada error */
 (function(){
-  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm252', PK='guia_examen_pm1';
+  const URL='https://script.google.com/macros/s/AKfycbwHqdoeheOWDYq9cho9NqCHgZV3_IqR1XM55QhPgdY1jZ782HI7Cm27zMWuopqCCfnC5w/exec', ASIG='PM1', KEY='alumno_pm1_252', PK='guia_examen_pm1';
   const art=document.getElementById('guia-examen');if(!art)return;
   const TN={t1:'Conjuntos y primos',t2:'Propiedades',t3:'Factorización, MCD y MCM',t4:'Jerarquía y signos',t5:'Potencias',t6:'Fracciones',t7:'Porcentajes y proporciones',t8:'Medición',t9:'Problema de la deuda'};
   // p: pregunta · o: opciones · c: correcta · e: explicación de la correcta · f: por qué está mal cada opción
